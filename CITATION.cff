@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Adaptive Extreme Conformal Prediction: code for the MPhil thesis"
+type: software
+authors:
+  - family-names: Kaledzi
+    given-names: Emmanuel
+    affiliation: "University of Ghana"
+version: "1.0"
+date-released: "2026-12-07"
+license: MIT
+keywords:
+  - conformal prediction
+  - extreme value theory
+  - adaptive conformal inference
+  - generalised Pareto distribution
+  - flood forecasting
+  - CAMELS
+# After Zenodo assigns a DOI, add it here:
+# doi: 10.5281/zenodo.XXXXXXX
