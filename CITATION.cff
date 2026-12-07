@@ -6,7 +6,7 @@ authors:
   - family-names: Kaledzi
     given-names: Emmanuel
     affiliation: "University of Ghana"
-version: "1.0"
+version: "1.0.1"
 date-released: "2026-12-07"
 license: MIT
 keywords:
@@ -16,5 +16,5 @@ keywords:
   - generalised Pareto distribution
   - flood forecasting
   - CAMELS
-# After Zenodo assigns a DOI, add it here:
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.24944663
+repository-code: "https://github.com/kaledziemmanuel0-wq/adaptive-extreme-conformal"

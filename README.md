@@ -1,5 +1,7 @@
 # Adaptive Extreme Conformal Prediction
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24944663.svg)](https://doi.org/10.5281/zenodo.24944663)
+
 Code for the MPhil (Data Science) thesis *Adaptive Extreme Conformal Prediction: Reliable Prediction Intervals for Rare Events in Non-Stationary Time Series*, University of Ghana, 2026. Author: Emmanuel Kaledzi. Supervisor: Dr Alvin Prince Ansah.
 
 The repository contains the notebooks that produce every result in the thesis. The proposed method, **TailACI-CD**, gives finite upper prediction bounds for daily river flow at the 99%, 99.9% and 99.99% levels. It combines three parts:
@@ -12,21 +14,21 @@ All notebooks were written for and run in Google Colab with Python 3.
 
 ## Repository layout
 
-| Notebook | Purpose | Thesis section |
+| Notebook | Purpose | Thesis section(s) |
 |---|---|---|
-| `01_CAMELS_prepare.ipynb` | Builds the data set: CAMELS-US daily streamflow 1980–2014 extended with USGS daily discharge to mid-2025; gauge screening (674 → 617 → 529 → 498 rivers) | 3.2 |
-| `02_CAMELS_extremes_EDA.ipynb` | Exploratory analysis: annual-maximum trends, GPD shape by period | 3.2, 4.1 |
-| `03_TailACI_method_v4_ECP.ipynb` | Base AR(3) forecast and scores; baselines SplitCP, StaticEVT, Rolling, ACI, ECP-static, ECP-weighted; TailACI and TailACI-C. Writes `method_out_v4` (baseline results read by notebook 09) | 3.3–3.4, 4.2 |
-| `04_TailACI_method_v5_CD.ipynb` | TailACI-CD (CUSUM change detection) | 3.4, 4.2 |
-| `05_ECP_crosscheck_R.ipynb` | Checks the Python ECP implementation against the authors' R package `ExtremeConformal` (5 rivers, 30 cases) | 4.2 |
-| `06_Simulation_study.ipynb` | Simulation scenarios S1–S6 with known true tail | 4.3 |
-| `07_Sensitivity_analysis.ipynb` | One-at-a-time sensitivity of TailACI-CD (α₀, window, γ, h, post-alarm window) on 60 random rivers and S1/S4 | 4.5 |
-| `08_RQ4_dependence.ipynb` | Extremal index, exceedance clustering, TailACI-CD-dep; simulations D0–D3 | 4.7 |
-| `09_Heldout_alpha0_150.ipynb` | First held-out confirmation of α₀ = 2% (150 rivers, pre-registered rule) | 4.6 |
-| `10_Heldout_validation_438.ipynb` | Held-out validation of α₀ = 2% vs 5% on all 438 held-out rivers | 4.6 |
-| `11_Main_benchmark_a0_02.ipynb` | Headline benchmark on all 498 rivers at α₀ = 2% | 4.2–4.4 |
+| `01_CAMELS_prepare.ipynb` | Builds the data set: CAMELS-US daily streamflow 1980–2014 extended with USGS daily discharge to mid-2025; gauge screening (671 → 617 → 529 → 498 rivers) | 3.1–3.2 |
+| `02_CAMELS_extremes_EDA.ipynb` | Exploratory analysis: annual-maximum trends, GPD shape by period | 3.2.3, 4.2 |
+| `03_TailACI_method_v4_ECP.ipynb` | Base AR(3) forecast and scores; baselines SplitCP, StaticEVT, Rolling, ACI, ECP-static, ECP-weighted; TailACI and TailACI-C. Writes `method_out_v4` (baseline results read by notebook 09) | 3.3, 3.6.2, 4.3, 4.5 |
+| `04_TailACI_method_v5_CD.ipynb` | TailACI-CD (CUSUM change detection) | 3.4, 4.4.4, 4.5 |
+| `05_ECP_crosscheck_R.ipynb` | Checks the Python ECP implementation against the authors' R package `ExtremeConformal` (5 rivers, 30 cases) | Appendix C |
+| `06_Simulation_study.ipynb` | Simulation scenarios S1–S6 with known true tail | 3.6.4, 4.4 |
+| `07_Sensitivity_analysis.ipynb` | One-at-a-time sensitivity of TailACI-CD (α₀, window, γ, h, post-alarm window) on 60 random rivers and S1/S4 | 3.6.5, 4.6 |
+| `08_RQ4_dependence.ipynb` | Extremal index, exceedance clustering, TailACI-CD-dep; simulations D0–D3 | 3.4.6, 4.8 |
+| `09_Heldout_alpha0_150.ipynb` | First held-out confirmation of α₀ = 2% (150 rivers, pre-registered rule) | 4.7, Table B.2 |
+| `10_Heldout_validation_438.ipynb` | Held-out validation of α₀ = 2% vs 5% on all 438 held-out rivers | 4.4, 4.7 |
+| `11_Main_benchmark_a0_02.ipynb` | Headline benchmark on all 498 rivers at α₀ = 2% | 4.3.3, 4.5 |
 
-Earlier development versions of the method (v1–v3) are kept in `archive/` for completeness. They are not needed to reproduce the thesis results.
+Earlier development versions of the method (`TailACI_method_v1.ipynb` to `TailACI_method_v3.ipynb`) are kept in the main folder for completeness. They are not needed to reproduce the thesis results.
 
 ## Run order
 
@@ -60,7 +62,7 @@ Data after 30 June 2025 are dropped because they are provisional.
 | CUSUM | Two-sided, h = 5, ratio 1.5; window reset to 730 days on alarm, then regrows |
 | Dependence extension | n_eff = θ̂·n (intervals estimator), runs declustering r = 3 |
 
-Each notebook sets its random seed in its first code cell (main benchmark: seed 0).
+Random seeds are fixed: seed 0 for the bootstrap calibration of every river; seed 2026 for the simulation study, combined with the replication number and the scenario; seed 0 for drawing the 60-river sensitivity sample; and seed 1 for drawing the 150 rivers of the first held-out run.
 
 ## Installation
 
@@ -74,7 +76,11 @@ Notebook `05` also needs R with the `ExtremeConformal` package.
 
 ## Citation
 
-If you use this code, please cite the thesis and this archive. See `CITATION.cff`.
+If you use this code, please cite the thesis and this archive:
+
+Kaledzi, E. (2026). *Adaptive extreme conformal prediction: Code for the MPhil thesis* (Version 1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24944663
+
+See also `CITATION.cff`.
 
 ## Licence
 
