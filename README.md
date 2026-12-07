@@ -1,6 +1,6 @@
 # Adaptive Extreme Conformal Prediction
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24944663.svg)](https://doi.org/10.5281/zenodo.24944663)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24946088.svg)](https://doi.org/10.5281/zenodo.24946088)
 
 Code for the MPhil (Data Science) thesis *Adaptive Extreme Conformal Prediction: Reliable Prediction Intervals for Rare Events in Non-Stationary Time Series*, University of Ghana, 2026. Author: Emmanuel Kaledzi. Supervisor: Dr Alvin Prince Ansah.
 
@@ -78,7 +78,7 @@ Notebook `05` also needs R with the `ExtremeConformal` package.
 
 If you use this code, please cite the thesis and this archive:
 
-Kaledzi, E. (2026). *Adaptive extreme conformal prediction: Code for the MPhil thesis* (Version 1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24944663
+Kaledzi, E. (2026). *Adaptive extreme conformal prediction: Code for the MPhil thesis* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24946088
 
 See also `CITATION.cff`.
 
